@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 10 – Lista de Itens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">10</span>
+      <h1>Lista de Itens</h1>
+      <p>Adicione itens à lista e remova-os individualmente.</p>
+    </div>
+    <div class="card">
+      <div class="field add-row">
+        <input type="text" id="item-input" placeholder="Nome do item..." style="flex:1">
+        <button onclick="adicionarItem()">Adicionar</button>
+      </div>
+      <p class="total" id="total">0 itens na lista</p>
+      <ul class="item-list" id="item-list"></ul>
+    </div>
+  </div>
+  <script>
+    let items = [];
+
+    document.getElementById('item-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') adicionarItem();
+    });
+
+    function adicionarItem() {
+      const inp = document.getElementById('item-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      items.push({ id: Date.now(), name: val });
+      inp.value = '';
+      inp.focus();
+      renderLista();
+    }
+
+    function removerItem(id) {
+      items = items.filter(x => x.id !== id);
+      renderLista();
+    }
+
+    function renderLista() {
+      const ul = document.getElementById('item-list');
+      const total = document.getElementById('total');
+      total.textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'} na lista`;
+      if (items.length === 0) {
+        ul.innerHTML = '<li class="empty">Nenhum item adicionado ainda.</li>';
+        return;
+      }
+      ul.innerHTML = items.map((x, i) => `
+        <li>
+          <span class="item-num">${i + 1}</span>
+          <span class="item-name">${x.name}</span>
+          <button class="del-btn" onclick="removerItem(${x.id})" title="Remover">✕</button>
+        </li>`).join('');
+    }
+
+    renderLista();
+  </script>
+</body>
+</html>

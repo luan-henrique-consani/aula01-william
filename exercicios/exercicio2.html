@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 2 – Temperatura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">02</span>
+      <h1>Conversão de Temperatura</h1>
+      <p>Digite a temperatura em Celsius para converter em Fahrenheit e Kelvin.</p>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label for="cel">Celsius (°C)</label>
+        <input type="number" id="cel" value="25">
+      </div>
+      <button onclick="converter()">Converter</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+  <script>
+    function converter() {
+      const c = parseFloat(document.getElementById('cel').value);
+      if (isNaN(c)) { document.getElementById('result').innerHTML = '<p class="error">Preencha o campo.</p>'; return; }
+      const f = c * 1.8 + 32;
+      const k = c + 273.15;
+      document.getElementById('result').innerHTML = `
+        <div class="grid">
+          <div class="metric"><span class="lbl">Fahrenheit (°F)</span><span class="val">${f.toFixed(2)}</span></div>
+          <div class="metric"><span class="lbl">Kelvin (K)</span><span class="val">${k.toFixed(2)}</span></div>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 4 – IMC com Classificação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">04</span>
+      <h1>IMC com Classificação</h1>
+      <p>Além do IMC, exibe a classificação de acordo com a OMS.</p>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" value="70" step="0.1">
+      </div>
+      <div class="field">
+        <label for="alt">Altura (m)</label>
+        <input type="number" id="alt" value="1.75" step="0.01">
+      </div>
+      <button onclick="calcIMC()">Calcular</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+  <script>
+    function calcIMC() {
+      const p = parseFloat(document.getElementById('peso').value);
+      const h = parseFloat(document.getElementById('alt').value);
+      if (isNaN(p) || isNaN(h) || h <= 0) {
+        document.getElementById('result').innerHTML = '<p class="error">Preencha os campos corretamente.</p>';
+        return;
+      }
+      const imc = p / (h * h);
+      let txt, cls;
+      if (imc < 18.5)      { txt = 'Abaixo do peso'; cls = 'tag-blue'; }
+      else if (imc < 25)   { txt = 'Peso normal';    cls = 'tag-green'; }
+      else if (imc < 30)   { txt = 'Sobrepeso';      cls = 'tag-amber'; }
+      else                 { txt = 'Obesidade';       cls = 'tag-red'; }
+      document.getElementById('result').innerHTML = `
+        <div class="metric center">
+          <span class="lbl">IMC</span>
+          <span class="val big">${imc.toFixed(2)}</span>
+          <span class="tag ${cls}">${txt}</span>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

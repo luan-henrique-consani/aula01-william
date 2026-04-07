@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .index-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+    .ex-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      transition: border-color .15s, background .15s;
+    }
+    .ex-card:hover {
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+    .ex-card .num {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--text-hint);
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .ex-card .title {
+      font-size: 15px;
+      font-weight: normal;
+      margin-bottom: 4px;
+    }
+    .ex-card .desc {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 400px) { .index-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="ex-header">
+      <span class="ex-num">ÍNDICE</span>
+      <h1>Exercícios JavaScript</h1>
+      <p>10 exercícios progressivos de lógica e manipulação do DOM.</p>
+    </div>
+    <div class="index-grid">
+      <a href="exercicio1.html" class="ex-card">
+        <div class="num">01</div>
+        <div class="title">Operações aritméticas</div>
+        <div class="desc">Soma, subtração, multiplicação e divisão entre dois números.</div>
+      </a>
+      <a href="exercicio2.html" class="ex-card">
+        <div class="num">02</div>
+        <div class="title">Conversão de temperatura</div>
+        <div class="desc">Celsius → Fahrenheit e Kelvin.</div>
+      </a>
+      <a href="exercicio3.html" class="ex-card">
+        <div class="num">03</div>
+        <div class="title">Cálculo de IMC</div>
+        <div class="desc">Peso e altura → índice de massa corporal.</div>
+      </a>
+      <a href="exercicio4.html" class="ex-card">
+        <div class="num">04</div>
+        <div class="title">IMC com classificação</div>
+        <div class="desc">IMC + if/else com categoria da OMS.</div>
+      </a>
+      <a href="exercicio5.html" class="ex-card">
+        <div class="num">05</div>
+        <div class="title">Desconto em compra</div>
+        <div class="desc">0%, 10% ou 20% conforme o valor da compra.</div>
+      </a>
+      <a href="exercicio6.html" class="ex-card">
+        <div class="num">06</div>
+        <div class="title">Dia da semana</div>
+        <div class="desc">Número 1–7 → nome do dia via switch.</div>
+      </a>
+      <a href="exercicio7.html" class="ex-card">
+        <div class="num">07</div>
+        <div class="title">Tabuada</div>
+        <div class="desc">Tabuada completa de 1 a 10 com for.</div>
+      </a>
+      <a href="exercicio8.html" class="ex-card">
+        <div class="num">08</div>
+        <div class="title">Adivinhe o número</div>
+        <div class="desc">Jogo com maior/menor e contagem de tentativas.</div>
+      </a>
+      <a href="exercicio9.html" class="ex-card">
+        <div class="num">09</div>
+        <div class="title">Média de notas</div>
+        <div class="desc">Array com 5 notas: média, maior e menor.</div>
+      </a>
+      <a href="exercicio10.html" class="ex-card">
+        <div class="num">10</div>
+        <div class="title">Lista de itens</div>
+        <div class="desc">Adicionar e remover itens dinamicamente.</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 8 – Adivinhe o Número</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">08</span>
+      <h1>Adivinhe o Número</h1>
+      <p>O computador sorteia um número de 1 a 10. Tente adivinhar!</p>
+    </div>
+    <div class="card">
+      <div id="game-area">
+        <button onclick="novoJogo()">Novo jogo</button>
+      </div>
+      <div class="result" id="result" style="display:none"></div>
+    </div>
+  </div>
+  <script>
+    let secret = -1, attempts = 0, playing = false;
+
+    function novoJogo() {
+      secret = Math.floor(Math.random() * 10) + 1;
+      attempts = 0;
+      playing = true;
+      document.getElementById('game-area').innerHTML = `
+        <div class="field">
+          <label for="palpite">Seu palpite (1–10)</label>
+          <input type="number" id="palpite" min="1" max="10" placeholder="Digite um número...">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="tentar()">Tentar</button>
+          <button class="btn-secondary" onclick="novoJogo()">Reiniciar</button>
+        </div>`;
+      document.getElementById('palpite').addEventListener('keydown', e => { if (e.key === 'Enter') tentar(); });
+      const r = document.getElementById('result');
+      r.style.display = 'block';
+      r.innerHTML = '<div class="log" id="log"><div class="log-item">Número sorteado! Faça seu palpite.</div></div>';
+    }
+
+    function tentar() {
+      if (!playing) return;
+      const g = parseInt(document.getElementById('palpite').value);
+      const log = document.getElementById('log');
+      if (isNaN(g) || g < 1 || g > 10) {
+        log.innerHTML += '<div class="log-item log-error">Digite um número entre 1 e 10.</div>';
+        return;
+      }
+      attempts++;
+      if (g === secret) {
+        playing = false;
+        log.innerHTML += `<div class="log-item log-win">Acertou! O número era ${secret}. Total de tentativas: ${attempts}.</div>`;
+        document.getElementById('game-area').innerHTML = '<button onclick="novoJogo()">Jogar novamente</button>';
+      } else if (g < secret) {
+        log.innerHTML += `<div class="log-item log-higher">Palpite ${g} — o número secreto é maior. (tentativa ${attempts})</div>`;
+      } else {
+        log.innerHTML += `<div class="log-item log-lower">Palpite ${g} — o número secreto é menor. (tentativa ${attempts})</div>`;
+      }
+      log.scrollTop = log.scrollHeight;
+      document.getElementById('palpite').value = '';
+      document.getElementById('palpite').focus();
+    }
+  </script>
+</body>
+</html>

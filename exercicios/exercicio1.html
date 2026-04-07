@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 1 – Operações Aritméticas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">01</span>
+      <h1>Operações Aritméticas</h1>
+      <p>Insira dois números para ver soma, subtração, multiplicação e divisão.</p>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label for="a">Número A</label>
+        <input type="number" id="a" value="10">
+      </div>
+      <div class="field">
+        <label for="b">Número B</label>
+        <input type="number" id="b" value="3">
+      </div>
+      <button onclick="calcular()">Calcular</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+  <script>
+    function calcular() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById('result').innerHTML = '<p class="error">Preencha os dois campos.</p>';
+        return;
+      }
+      const div = b === 0 ? '<span class="error">Divisão por zero</span>' : fmt(a / b);
+      document.getElementById('result').innerHTML = `
+        <div class="grid">
+          <div class="metric"><span class="lbl">Soma</span><span class="val">${fmt(a + b)}</span></div>
+          <div class="metric"><span class="lbl">Subtração</span><span class="val">${fmt(a - b)}</span></div>
+          <div class="metric"><span class="lbl">Multiplicação</span><span class="val">${fmt(a * b)}</span></div>
+          <div class="metric"><span class="lbl">Divisão</span><span class="val">${div}</span></div>
+        </div>`;
+    }
+    function fmt(n) {
+      return typeof n === 'number' ? n.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : n;
+    }
+  </script>
+</body>
+</html>

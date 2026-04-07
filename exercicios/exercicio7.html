@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 7 – Tabuada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Voltar</a>
+    <div class="ex-header">
+      <span class="ex-num">07</span>
+      <h1>Tabuada</h1>
+      <p>Digite um número para exibir sua tabuada completa de 1 a 10.</p>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label for="num">Número</label>
+        <input type="number" id="num" value="7">
+      </div>
+      <button onclick="gerarTabuada()">Gerar tabuada</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+  <script>
+    function gerarTabuada() {
+      const n = parseInt(document.getElementById('num').value);
+      if (isNaN(n)) { document.getElementById('result').innerHTML = '<p class="error">Insira um número.</p>'; return; }
+      let html = '<div class="tabuada">';
+      for (let i = 1; i <= 10; i++) {
+        html += `<div class="tab-row">
+          <span class="tab-expr">${n} × ${i}</span>
+          <span class="tab-result">${n * i}</span>
+        </div>`;
+      }
+      html += '</div>';
+      document.getElementById('result').innerHTML = html;
+    }
+  </script>
+</body>
+</html>
